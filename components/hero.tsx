@@ -28,7 +28,7 @@ export function Hero() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <a
-              href="https://get.mndbdy.ly/LsyZCRTR3Xb"
+              href="https://app.arketa.co/cortfitnesspersonaltraining"
               target="_blank"
               rel="noopener noreferrer"
             >

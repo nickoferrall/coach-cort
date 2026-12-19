@@ -82,7 +82,7 @@ export function Footer() {
             <h4 className="text-lg font-bold text-foreground mb-4 tracking-tight">LINKS</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/#schedule" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/schedule" className="text-muted-foreground hover:text-primary transition-colors">
                   Schedule
                 </Link>
               </li>

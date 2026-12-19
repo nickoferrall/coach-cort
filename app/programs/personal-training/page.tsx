@@ -130,7 +130,7 @@ export default function PersonalTrainingPage() {
                   <Info className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                   <p className="text-sm md:text-base text-foreground">
                     <span className="font-semibold">Please note:</span> Andrew&apos;s 1-on-1 client roster is currently full and he isn&apos;t taking on new personal training clients. You can still train with Andrew in our group classes — check the{" "}
-                    <Link href="/#schedule" className="text-primary font-medium underline underline-offset-2">
+                    <Link href="/schedule" className="text-primary font-medium underline underline-offset-2">
                       class schedule
                     </Link>
                     . One-on-one personal training is available with Taya and Victoria.

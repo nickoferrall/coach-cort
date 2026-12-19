@@ -211,7 +211,7 @@ export default function GroupClassesPage() {
             Check out our class schedule and find the perfect time that fits your routine.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#schedule">
+            <Link href="/schedule">
               <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
                 View Schedule
               </Button>

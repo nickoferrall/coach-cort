@@ -120,7 +120,7 @@ export function Header() {
               Programs
             </Link>
             <Link
-              href="/#schedule"
+              href="/schedule"
               className={`text-sm font-medium transition-colors ${
                 isTransparent 
                   ? "text-white/90 hover:text-white" 
@@ -185,7 +185,7 @@ export function Header() {
               Programs
             </Link>
             <Link
-              href="/#schedule"
+              href="/schedule"
               className="text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >

@@ -12,9 +12,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/Home/Schedule', destination: '/', permanent: true },
-      { source: '/home/schedule', destination: '/', permanent: true },
-      { source: '/schedule', destination: '/', permanent: true },
+      { source: '/Home/Schedule', destination: '/schedule', permanent: true },
+      { source: '/home/schedule', destination: '/schedule', permanent: true },
       { source: '/Home/FAQ', destination: '/faq', permanent: true },
       { source: '/home/faq', destination: '/faq', permanent: true },
       { source: '/Home/FAQ/:path*', destination: '/faq', permanent: true },

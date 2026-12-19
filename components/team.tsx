@@ -20,7 +20,7 @@ const teamMembers: TeamMember[] = [
     image: "https://res.cloudinary.com/dngpzsztf/image/upload/q_auto,f_auto/coach-cort/Andrew-Cortellessa.jpg",
     bio: "Build muscle, lose fat, and learn how to keep it off. Andrew is a personal trainer based in Etobicoke with years of experience helping clients achieve their fitness goals. His 1-on-1 roster is currently full, but you can train with Andrew in his group classes.",
     availability: "Not accepting 1-on-1 clients — train with Andrew in group classes",
-    availabilityLink: "/#schedule",
+    availabilityLink: "/schedule",
   },
   {
     name: "Taya Smith",

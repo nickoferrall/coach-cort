@@ -11,6 +11,7 @@ type TeamMember = {
   bio: string
   availability?: string
   availabilityLink?: string
+  details?: { heading: string; items: string[] }[]
 }
 
 const teamMembers: TeamMember[] = [
@@ -45,7 +46,27 @@ const teamMembers: TeamMember[] = [
     name: "Chelsie Grant",
     role: "Personal Trainer",
     image: "/Chelsie-Grant.jpg",
-    bio: "Chelsie is a Certified Personal Trainer and hybrid performance coach who helps people build strength, improve performance, and achieve meaningful fitness goals through individualized coaching.\n\nAthletic Experience\n• 2x DEKA Elite World Champion\n• 7× DEKA Elite World Podium Finisher\n• 12× HYROX Finisher\n• Former Collegiate Rugby Player – York University\n• Former Junior Women's Hockey Player – KW Rangers\n\nProfessional Credentials\n• Certified Personal Trainer (CPT)\n• Spartan DEKA Fitness Education Workshop\n• HYROX365 Foundation Course – HYROX Ready",
+    bio: "Chelsie is a Certified Personal Trainer and hybrid performance coach who helps people build strength, improve performance, and achieve meaningful fitness goals through individualized coaching.",
+    details: [
+      {
+        heading: "Athletic Experience",
+        items: [
+          "2x DEKA Elite World Champion",
+          "7× DEKA Elite World Podium Finisher",
+          "12× HYROX Finisher",
+          "Former Collegiate Rugby Player – York University",
+          "Former Junior Women's Hockey Player – KW Rangers",
+        ],
+      },
+      {
+        heading: "Professional Credentials",
+        items: [
+          "Certified Personal Trainer (CPT)",
+          "Spartan DEKA Fitness Education Workshop",
+          "HYROX365 Foundation Course – HYROX Ready",
+        ],
+      },
+    ],
   },
 ]
 
@@ -64,13 +85,13 @@ export function Team() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
           {teamMembers.map((member, index) => (
             <div
               key={index}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-200 via-slate-100 to-emerald-100 p-[2px] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${
+              className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-200 via-slate-100 to-emerald-100 p-[2px] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] ${
                 hoveredIndex !== null && hoveredIndex !== index ? "blur-[1px] opacity-70" : ""
               }`}
             >
@@ -84,13 +105,31 @@ export function Team() {
                     unoptimized
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute inset-x-0 bottom-0 max-h-full overflow-y-auto p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <p className="text-white/90 text-sm leading-relaxed whitespace-pre-line">{member.bio}</p>
+                  <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <p className="text-white/90 text-sm leading-relaxed">{member.bio}</p>
                   </div>
                 </div>
                 <div className="p-6 text-center">
                   <h3 className="text-xl font-bold text-foreground mb-1">{member.name}</h3>
                   <p className="text-primary font-medium text-sm">{member.role}</p>
+                  {member.details && (
+                    <div className="mt-4 space-y-3 text-left">
+                      {member.details.map((section) => (
+                        <div key={section.heading}>
+                          <p className="text-xs font-semibold uppercase tracking-wide text-foreground mb-1">
+                            {section.heading}
+                          </p>
+                          <ul className="space-y-1">
+                            {section.items.map((item) => (
+                              <li key={item} className="text-xs text-muted-foreground leading-relaxed">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {member.availability &&
                     (member.availabilityLink ? (
                       <Link

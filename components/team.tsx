@@ -9,6 +9,8 @@ type TeamMember = {
   role: string
   image: string
   bio: string
+  athleticExperience?: string[]
+  credentials?: string[]
   availability?: string
   availabilityLink?: string
 }
@@ -41,10 +43,29 @@ const teamMembers: TeamMember[] = [
     bio: "Joe is a yoga, handstand, arm-balance, and HIIT Pilates instructor with a passion for guiding people in movement since 2021.",
     availability: "Not accepting 1-on-1 clients",
   },
+  {
+    name: "Chelsie Grant",
+    role: "Personal Trainer & Hybrid Performance Coach",
+    image: "/chelsie-grant.jpg",
+    bio: "Chelsie is a Certified Personal Trainer and hybrid performance coach who helps people build strength, improve performance, and achieve meaningful fitness goals through individualized coaching.",
+    athleticExperience: [
+      "2x DEKA Elite World Champion",
+      "7× DEKA Elite World Podium Finisher",
+      "12× HYROX Finisher",
+      "Former Collegiate Rugby Player – York University",
+      "Former Junior Women's Hockey Player – KW Rangers",
+    ],
+    credentials: [
+      "Certified Personal Trainer (CPT)",
+      "Spartan DEKA Fitness Education Workshop",
+      "HYROX365 Foundation Course – HYROX Ready",
+    ],
+  },
 ]
 
 export function Team() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   return (
     <section id="team" className="py-24 bg-white">
@@ -58,48 +79,130 @@ export function Team() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {teamMembers.map((member, index) => (
-            <div
-              key={index}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-200 via-slate-100 to-emerald-100 p-[2px] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${
-                hoveredIndex !== null && hoveredIndex !== index ? "blur-[1px] opacity-70" : ""
-              }`}
-            >
-              <div className="relative h-full bg-white rounded-3xl overflow-hidden">
-                <div className="relative aspect-[3/4] overflow-hidden">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                    unoptimized
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <p className="text-white/90 text-sm leading-relaxed">{member.bio}</p>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          {teamMembers.map((member, index) => {
+            const isActive = activeIndex === index
+            const hasDetails = Boolean(member.athleticExperience?.length || member.credentials?.length)
+
+            return (
+              <div
+                key={member.name}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+                className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-200 via-slate-100 to-emerald-100 p-[2px] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 lg:col-span-2 ${
+                  index === 3 ? "lg:col-start-2" : ""
+                } ${
+                  index === teamMembers.length - 1
+                    ? "sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-md lg:col-span-2 lg:col-start-auto lg:max-w-none"
+                    : ""
+                } ${
+                  hoveredIndex !== null && hoveredIndex !== index ? "blur-[1px] opacity-70" : ""
+                }`}
+              >
+                <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-white">
+                  <button
+                    type="button"
+                    className="relative aspect-[3/4] w-full overflow-hidden text-left"
+                    onClick={() => setActiveIndex(isActive ? null : index)}
+                    aria-expanded={isActive}
+                    aria-label={`${member.name} bio`}
+                  >
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      unoptimized
+                    />
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/50 transition-opacity duration-500 ${
+                        isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                      }`}
+                    />
+                    <div
+                      className={`absolute inset-x-0 bottom-0 max-h-full overflow-y-auto p-5 transition-transform duration-500 sm:p-6 ${
+                        isActive ? "translate-y-0" : "translate-y-full group-hover:translate-y-0"
+                      }`}
+                    >
+                      <p className="text-sm leading-relaxed text-white/90">{member.bio}</p>
+                      {hasDetails && (
+                        <div className="mt-4 space-y-3">
+                          {member.athleticExperience && (
+                            <div>
+                              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                                Athletic Experience
+                              </p>
+                              <ul className="space-y-1 text-xs leading-relaxed text-white/85">
+                                {member.athleticExperience.map((item) => (
+                                  <li key={item}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {member.credentials && (
+                            <div>
+                              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                                Professional Credentials
+                              </p>
+                              <ul className="space-y-1 text-xs leading-relaxed text-white/85">
+                                {member.credentials.map((item) => (
+                                  <li key={item}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                  <div className="flex flex-1 flex-col p-6 text-center">
+                    <h3 className="mb-1 text-xl font-bold text-foreground">{member.name}</h3>
+                    <p className="text-sm font-medium text-primary">{member.role}</p>
+                    {member.availability &&
+                      (member.availabilityLink ? (
+                        <Link
+                          href={member.availabilityLink}
+                          className="mt-2 inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-primary"
+                        >
+                          {member.availability}
+                        </Link>
+                      ) : (
+                        <p className="mt-2 text-xs text-muted-foreground">{member.availability}</p>
+                      ))}
+                    {hasDetails && (
+                      <div className="mt-4 space-y-3 text-left lg:hidden">
+                        <p className="text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+                        {member.athleticExperience && (
+                          <div>
+                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                              Athletic Experience
+                            </p>
+                            <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
+                              {member.athleticExperience.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {member.credentials && (
+                          <div>
+                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                              Professional Credentials
+                            </p>
+                            <ul className="space-y-1 text-xs leading-relaxed text-muted-foreground">
+                              {member.credentials.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
-                <div className="p-6 text-center">
-                  <h3 className="text-xl font-bold text-foreground mb-1">{member.name}</h3>
-                  <p className="text-primary font-medium text-sm">{member.role}</p>
-                  {member.availability &&
-                    (member.availabilityLink ? (
-                      <Link
-                        href={member.availabilityLink}
-                        className="mt-2 inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-primary"
-                      >
-                        {member.availability}
-                      </Link>
-                    ) : (
-                      <p className="mt-2 text-xs text-muted-foreground">{member.availability}</p>
-                    ))}
-                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

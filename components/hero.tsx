@@ -11,11 +11,12 @@ export function Hero() {
     <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://res.cloudinary.com/dngpzsztf/image/upload/q_auto,f_auto/coach-cort/strength-training-in-Etobicoke.jpg"
-          alt="Cort Fitness Personal Training Gym in Etobicoke"
-          className="absolute inset-0 w-full h-full object-cover"
+          src="/cort-fitness-cover.jpg"
+          alt="Cort Fitness training floor in Etobicoke"
+          className="absolute inset-0 w-full h-full object-cover object-[34%_center] md:object-[center_32%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/40" />
       </div>
 
       <div className="container relative z-10 px-4 pt-32 pb-20">

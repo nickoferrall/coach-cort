@@ -81,6 +81,18 @@ const teamJsonLd = [
     description: "Joe is a yoga, handstand, arm-balance, and HIIT Pilates instructor with a passion for guiding people in movement since 2021.",
     image: "https://res.cloudinary.com/dngpzsztf/image/upload/q_auto,f_auto/coach-cort/Joseph-El-Achhab.jpg",
   },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Chelsie Grant",
+    jobTitle: "Certified Personal Trainer & Hybrid Performance Coach",
+    worksFor: {
+      "@type": "SportsActivityLocation",
+      name: "Cort Fitness",
+    },
+    description: "Chelsie is a Certified Personal Trainer and hybrid performance coach who helps people build strength, improve performance, and achieve meaningful fitness goals through individualized coaching. Athletic experience: 2x DEKA Elite World Champion, 7× DEKA Elite World Podium Finisher, 12× HYROX Finisher, Former Collegiate Rugby Player – York University, Former Junior Women's Hockey Player – KW Rangers. Professional credentials: Certified Personal Trainer (CPT), Spartan DEKA Fitness Education Workshop, HYROX365 Foundation Course – HYROX Ready.",
+    image: "https://coachcort.com/Chelsie-Grant.jpg",
+  },
 ]
 
 export default function TeamPage() {

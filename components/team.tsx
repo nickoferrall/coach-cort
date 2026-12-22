@@ -41,6 +41,12 @@ const teamMembers: TeamMember[] = [
     bio: "Joe is a yoga, handstand, arm-balance, and HIIT Pilates instructor with a passion for guiding people in movement since 2021.",
     availability: "Not accepting 1-on-1 clients",
   },
+  {
+    name: "Chelsie Grant",
+    role: "Personal Trainer",
+    image: "/Chelsie-Grant.jpg",
+    bio: "Chelsie is a Certified Personal Trainer and hybrid performance coach who helps people build strength, improve performance, and achieve meaningful fitness goals through individualized coaching.\n\nAthletic Experience\n• 2x DEKA Elite World Champion\n• 7× DEKA Elite World Podium Finisher\n• 12× HYROX Finisher\n• Former Collegiate Rugby Player – York University\n• Former Junior Women's Hockey Player – KW Rangers\n\nProfessional Credentials\n• Certified Personal Trainer (CPT)\n• Spartan DEKA Fitness Education Workshop\n• HYROX365 Foundation Course – HYROX Ready",
+  },
 ]
 
 export function Team() {
@@ -78,8 +84,8 @@ export function Team() {
                     unoptimized
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <p className="text-white/90 text-sm leading-relaxed">{member.bio}</p>
+                  <div className="absolute inset-x-0 bottom-0 max-h-full overflow-y-auto p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <p className="text-white/90 text-sm leading-relaxed whitespace-pre-line">{member.bio}</p>
                   </div>
                 </div>
                 <div className="p-6 text-center">

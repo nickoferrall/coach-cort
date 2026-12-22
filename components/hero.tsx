@@ -13,9 +13,10 @@ export function Hero() {
         <img
           src="/cort-fitness-cover.jpg"
           alt="Cort Fitness training floor in Etobicoke"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_40%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/40" />
       </div>
 
       <div className="container relative z-10 px-4 pt-32 pb-20">
